@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone Sound Detection</title>
+<style>
+body{margin:0;min-height:100vh;background:#0f2d42;font-family:Segoe UI,Arial,sans-serif;color:#1f2937}
+main{max-width:720px;margin:48px auto;background:#fff;border-radius:16px;padding:32px}
+button{border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.45;cursor:default}
+.y{background:#fbbf24}.r{background:#fb7185}.g{background:#4ade80}
+#result{margin-top:16px;padding:20px;border-radius:10px;border:2px solid;display:none}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+th,td{border:1px solid #d1d5db;padding:8px;text-align:left}
+canvas{width:100%;margin-top:16px;border:1px solid #d1d5db;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Drone Sound Detection</h1>
+<p>Upload a WAV file to classify whether the sound contains a drone.</p>
+<input type="file" id="file" accept=".wav"> <button class="y" id="predict">Predict</button>
+<div>
+  <button class="y" id="start">● Start Realtime</button>
+  <button class="r" id="stop" disabled>■ Stop Realtime</button>
+  <button class="g" id="play" disabled>▶ Play Captured Audio</button>
+</div>
+<p id="status"></p>
+<div id="result"></div>
+<canvas id="wave" width="650" height="140"></canvas>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let ctx, stream, node, chunks = [], length = 0, lastBlob, busy = false;
+
+function draw(samples){
+  const c = $('wave'), g = c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height); g.strokeStyle = '#3b82f6'; g.beginPath();
+  const step = Math.max(1, Math.floor(samples.length / c.width));
+  for(let x=0; x<c.width; x++){
+    let lo=0, hi=0;
+    for(let i=x*step; i<(x+1)*step && i<samples.length; i++){ lo=Math.min(lo,samples[i]); hi=Math.max(hi,samples[i]); }
+    g.moveTo(x, c.height/2*(1-hi)); g.lineTo(x, c.height/2*(1-lo)+1);
+  }
+  g.stroke();
+}
+
+function show(d){
+  const drone = d.final_label === 'drone', box = $('result');
+  box.style.display = 'block';
+  box.style.borderColor = drone ? '#4ade80' : '#93c5fd';
+  const rows = Object.entries(d.model_details).map(([m,v]) =>
+    `<tr><td>${m.toUpperCase()}</td><td>${v.label.replace('_',' ').toUpperCase()}</td><td>${v.drone_probability_percent}%</td><td>${v.no_drone_probability_percent}%</td><td>${v.weight}</td></tr>`).join('');
+  box.innerHTML = `<h3>Final Decision: ${drone ? 'DRONE' : 'NO DRONE'}</h3>
+    <p><b>Drone Confidence:</b> ${d.confidence_percent}%</p>
+    <p><b>No Drone Confidence:</b> ${d.no_drone_confidence_percent}%</p>
+    <p><b>Model Agreement:</b> ${d.agreeing_models}/${d.total_models}</p>
+    <p>${d.explanation}</p>
+    <table><tr><th>Model</th><th>Model Decision</th><th>Drone</th><th>No Drone</th><th>Weight</th></tr>${rows}</table>`;
+}
+
+async function send(blob, name, realtime){
+  const body = new FormData(); body.append('audio', blob, name);
+  const res = await fetch('/predict' + (realtime ? '?realtime=1' : ''), {method:'POST', body});
+  const data = await res.json().catch(() => ({error:'Server error'}));
+  if(data.error){ $('status').textContent = data.error; return false; }
+  show(data); return true;
+}
+
+$('predict').onclick = async () => {
+  const f = $('file').files[0];
+  if(!f){ $('status').textContent = 'Choose a WAV file first.'; return; }
+  $('status').textContent = 'Processing...';
+  try{ const ac = new AudioContext(); draw((await ac.decodeAudioData(await f.arrayBuffer())).getChannelData(0)); ac.close(); }catch(e){}
+  if(await send(f, f.name, false)) $('status').textContent = 'Prediction complete.';
+};
+
+function toWav(samples, rate){
+  const v = new DataView(new ArrayBuffer(44 + samples.length*2));
+  const text = (o,s) => [...s].forEach((ch,i) => v.setUint8(o+i, ch.charCodeAt(0)));
+  text(0,'RIFF'); v.setUint32(4, 36+samples.length*2, true); text(8,'WAVEfmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true);
+  text(36,'data'); v.setUint32(40, samples.length*2, true);
+  samples.forEach((s,i) => v.setInt16(44+i*2, Math.max(-1,Math.min(1,s))*32767, true));
+  return new Blob([v], {type:'audio/wav'});
+}
+
+$('start').onclick = async () => {
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ $('status').textContent = 'Microphone access denied.'; return; }
+  ctx = new AudioContext(); node = ctx.createScriptProcessor(4096,1,1); chunks = []; length = 0;
+  node.onaudioprocess = async e => {
+    const d = new Float32Array(e.inputBuffer.getChannelData(0)); chunks.push(d); length += d.length;
+    if(length < ctx.sampleRate || busy) return;
+    const all = new Float32Array(length); let o = 0;
+    chunks.forEach(c => { all.set(c,o); o += c.length; });
+    const clip = all.slice(-ctx.sampleRate); chunks = []; length = 0; busy = true;
+    draw(clip); lastBlob = toWav(clip, ctx.sampleRate); $('play').disabled = false;
+    try{ await send(lastBlob, 'realtime.wav', true); } finally { busy = false; }
+  };
+  ctx.createMediaStreamSource(stream).connect(node); node.connect(ctx.destination);
+  $('start').disabled = true; $('stop').disabled = false;
+  $('status').textContent = 'Realtime started. Listening to microphone...';
+};
+
+$('stop').onclick = () => {
+  node.disconnect(); stream.getTracks().forEach(t => t.stop()); ctx.close();
+  $('start').disabled = false; $('stop').disabled = true; $('status').textContent = 'Realtime stopped.';
+};
+$('play').onclick = () => new Audio(URL.createObjectURL(lastBlob)).play();
+</script>
+</body>
+</html>
