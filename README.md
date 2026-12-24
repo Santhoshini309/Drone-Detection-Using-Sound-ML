@@ -171,20 +171,7 @@ http://127.0.0.1:5000
 - Deployment on cloud platforms.
 - Integration with public safety monitoring systems.
 
-## 👩‍💻 Developer
 
-**Santhoshini Poladi**
-
-- GitHub: https://github.com/Santhoshini309
-- LinkedIn: https://www.linkedin.com/in/santhoshini-poladi/
-
----
-
-⭐ If you find this project interesting, consider giving it a star!
-
-
-
----
 
 ## 📸 Application Screenshots
 
@@ -251,4 +238,22 @@ The following screenshots showcase the application's interface, audio processing
 </p>
 &#x20; <img src="screenshots/10-screenshot.png" alt="Drone Detection Application - Screenshot 10" width="85%">
 </p>
+
+
+
+
+## 👩‍💻 Developer
+
+**Santhoshini Poladi**
+
+- GitHub: https://github.com/Santhoshini309
+- LinkedIn: https://www.linkedin.com/in/santhoshini-poladi/
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+
+
+---
 
