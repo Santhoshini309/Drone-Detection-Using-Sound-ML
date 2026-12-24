@@ -181,3 +181,74 @@ http://127.0.0.1:5000
 ---
 
 ⭐ If you find this project interesting, consider giving it a star!
+
+
+
+---
+
+## 📸 Application Screenshots
+
+The following screenshots showcase the application's interface, audio processing workflow, drone detection results, and real-time monitoring functionality.
+
+<p align="center">
+  <img src="screenshots/01-screenshot.png" alt="Application Startup Console" width="85%">
+  <br>
+  <sub><b>Screen 10.1 – Application Startup Console</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/02-screenshot.png" alt="User Interface" width="85%">
+  <br>
+  <sub><b>Screen 10.2 – User Interface</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/03-screenshot.png" alt="Drone Audio Selection" width="85%">
+  <br>
+  <sub><b>Screen 10.3 – Drone Audio Selection</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/04-screenshot.png" alt="Processing of Audio" width="85%">
+  <br>
+  <sub><b>Screen 10.4 – Processing of Audio</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/05-screenshot.png" alt="Prediction of Drone Audio" width="85%">
+  <br>
+  <sub><b>Screen 10.5 – Prediction of Drone Audio</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/06-screenshot.png" alt="No-Drone Audio Selection" width="85%">
+  <br>
+  <sub><b>Screen 10.6 – No-Drone Audio Selection</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/07-screenshot.png" alt="No-Drone Prediction" width="85%">
+  <br>
+  <sub><b>Screen 10.7 – No-Drone Prediction</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/08-screenshot.png" alt="Accessing Microphone" width="85%">
+  <br>
+  <sub><b>Screen 10.8 – Accessing Microphone</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/09-screenshot.png" alt="Real-Time Audio Collection" width="85%">
+  <br>
+  <sub><b>Screen 10.9 – Real-Time Audio Collection</b></sub>
+</p>
+
+<p align="center">
+  <img src="screenshots/10-screenshot.png" alt="Real-Time Prediction" width="85%">
+  <br>
+  <sub><b>Screen 10.10 – Real-Time Prediction</b></sub>
+</p>
+&#x20; <img src="screenshots/10-screenshot.png" alt="Drone Detection Application - Screenshot 10" width="85%">
+</p>
+
