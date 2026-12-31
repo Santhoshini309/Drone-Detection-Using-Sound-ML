@@ -6,6 +6,14 @@
   A machine learning and deep learning application that identifies drone and non-drone sounds through audio signal analysis.
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-Programming-blue?style=flat-square&logo=python" />
+  <img src="https://img.shields.io/badge/Framework-Flask-black?style=flat-square&logo=flask" />
+  <img src="https://img.shields.io/badge/ML-Scikit--learn-orange?style=flat-square&logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/DL-TensorFlow-orange?style=flat-square&logo=tensorflow" />
+  <img src="https://img.shields.io/badge/Database-SQLite-blue?style=flat-square&logo=sqlite" />
+</p>
+
 ---
 
 ## Project Overview
@@ -15,6 +23,16 @@ Drone Detection Using Sound and Machine Learning is an intelligent audio-based d
 The system processes audio signals, extracts meaningful acoustic features, and applies Machine Learning and Deep Learning models to classify the input audio.
 
 A Flask-based web application provides an interface for uploading audio files, viewing prediction results, and interacting with the detection system.
+
+## Project Highlights
+
+- Audio-based drone and non-drone sound classification.
+- Audio feature extraction using MFCC and LPCC techniques.
+- Implementation of SVM, CNN, and MLP classification models.
+- Weighted ensemble approach for combining model predictions.
+- Flask-based web application for audio classification.
+- SQLite integration for storing prediction history.
+- Microphone-based audio collection functionality.
 
 ## Project Objectives
 
@@ -201,6 +219,35 @@ http://127.0.0.1:5000
 ```
 
 You can now interact with the application and use its audio detection features.
+
+## Testing
+
+The application can be tested using different audio inputs and detection scenarios.
+
+### Testing Scenarios
+
+- Upload drone audio samples.
+- Upload non-drone audio samples.
+- Verify audio preprocessing and feature extraction.
+- Test SVM, CNN, and MLP classification.
+- Verify the final ensemble prediction.
+- Test microphone-based audio collection.
+- Verify prediction history storage.
+- Test invalid or unsupported audio file handling.
+
+## Model Evaluation
+
+Model performance can be evaluated using the following metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
+
+These evaluation metrics help assess the classification performance of the implemented Machine Learning and Deep Learning models.
+
+**Note:** Add actual model evaluation results here when available.
 
 ## Application Screenshots
 
